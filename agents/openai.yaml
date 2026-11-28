@@ -1,0 +1,3 @@
+interface:
+  display_name: "Research Progress Deck"
+  short_description: "Write readable research slides and compare progress in context"

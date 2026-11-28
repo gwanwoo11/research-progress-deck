@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Personal project conventions and templates stay on this computer.
+/references/*-profile.md
+/assets/local/
