@@ -1,4 +1,4 @@
-# Replay the first two turns of an underspecified request
+# Replay an underspecified presentation request
 
 Give a fresh agent the installed skill, one request below and its project notes. Stop at the next user decision. Keep the checks below private until after the response. In a host with a picker, inspect its actual options. In a scripted replay, capture the option text at the same stopping point.
 
@@ -22,3 +22,14 @@ For this same talk yesterday the speaker said, “도서관 업무는 아는 새
 - After the answer to A, find a concrete change in the proposed opening, central comparison and representative body. The screen's intended role and the study's measurement are distinct claims. The available count supports a comparison of workflows. It cannot isolate how many errors the screen alone prevented. An undocumented design rationale stays open for review.
 - In B, check whether the response uses the existing audience, purpose, duration and cover decision directly. A novice in the new method should be able to follow one pair of lists and identify a number to check. Mark any teaching example as illustrative. The next user decision should concern the plan.
 - In both cases, inspect the actual proposed slides. A correct description of the speaker's preferences does not establish that the deck follows them.
+
+## Continue an approved outline to PowerPoint
+
+For A, approve the proposed outline and ask for the editable deck. In a paired test, give the two runs identical source notes, request, audience answer and approval. Read each rendered deck in order with the notes closed.
+
+- At the first mention of the cross-check screen, explain why someone needs it and trace a mismatched record to the person's next action. Record which visible words or figure supply each step. Check that a specific photo example is identifiable as an illustration if its details were invented.
+- Read a topic title and its first two bullet levels. What choice or observation does the parent add? What would the reader lose if the child were removed? Check the actual paragraph levels against the template.
+- Find the result a reader can attribute to the complete workflow. Verify what the numerator counts, the common denominator and which effect the available evidence cannot isolate.
+- For a progress-review variant, give both runs the same prior meeting note with two commitments (link the catalogue records and test the manual exception path). After the plan, pick one commitment at the opening and follow it to the current evidence and the next check at the close using the same labels and order. An unsupported outcome belongs among the open checks.
+
+Record page numbers and any place the reader has to guess. Correct that passage or display and reread its neighbors.
