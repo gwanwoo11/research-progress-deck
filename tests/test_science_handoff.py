@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "plugins/research-progress-deck/skills/research-progress-deck"
 TEMPLATE = ROOT / "assets" / "progress_review_blank.pptx"
 sys.path.insert(0, str(ROOT / "scripts"))
 

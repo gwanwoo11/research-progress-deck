@@ -4,3 +4,5 @@ __pycache__/
 # Personal project conventions and templates stay on this computer.
 /references/*-profile.md
 /assets/local/
+/plugins/research-progress-deck/skills/research-progress-deck/references/*-profile.md
+/plugins/research-progress-deck/skills/research-progress-deck/assets/local/

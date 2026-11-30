@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "plugins/research-progress-deck/skills/research-progress-deck"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from deck_inventory import inventory, reading_view

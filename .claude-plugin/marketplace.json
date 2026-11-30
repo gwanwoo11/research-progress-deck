@@ -1,0 +1,13 @@
+{
+  "name": "gwanwoo11-deck",
+  "owner": {
+    "name": "gwanwoo11"
+  },
+  "plugins": [
+    {
+      "name": "research-progress-deck",
+      "source": "./plugins/research-progress-deck",
+      "description": "Editable research presentations for lab seminars and progress reviews."
+    }
+  ]
+}
