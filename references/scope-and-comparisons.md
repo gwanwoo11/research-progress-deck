@@ -24,7 +24,7 @@ If the prior deck is missing, look for dated minutes or an earlier release and s
 
 ## What will the audience see?
 
-After any required opening, orient the audience to the named baseline and the changes that matter to its decision. Give the supporting detail where each change is explained. For a routine review this can be the first substantive slide, or the opening of Results when the user prescribes a section order.
+Orient the audience to the named baseline, the material changes since that point, their purpose and the documented reason for choosing them. Do this once, at the earliest approved point before the stages that depend on it. With a prescribed section order, a brief comparison in the opening can set up the work and reserve measured outcomes for Results. Use later stage pages for the design, procedure or observation particular to that stage. At the close, revisit a commitment only to show its current evidence and next check.
 
 For a progress review spanning past commitments and future work, use the opening comparison again after the plan. Reuse the workstream names, row order and visual positions. At the opening pair the last commitment with today's evidence. At the close move today's state into the baseline position, preserving its labels, quantities and status, and pair it with the remaining work and its verification. A reader should be able to follow one commitment across both pages. For a single-slide update, put all three states in one aligned view.
 

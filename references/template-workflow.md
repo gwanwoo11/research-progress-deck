@@ -58,7 +58,7 @@ Supply a shape selector by ID, unique name, or placeholder, for example `{"place
 
 ## Section progress in an edit plan
 
-An optional `sections` list updates existing section headers **after** slide insertion, deletion and reordering. Use the final physical slide numbers and the header selector from the layout inventory. Put only the exact approved agenda name in `name`. A plan may contain only sections to restamp a finished deck. This example starts after a cover and agenda.
+An optional `sections` list updates existing section headers **after** slide insertion, deletion and reordering. Use the final physical slide numbers and the header selector from the layout inventory. Put the exact displayed agenda heading in `name`, including the approved subsection number and stage name when present. Use nonoverlapping ranges for the displayed headings so each stage starts at 1. Keep the parent on the agenda or in a separate breadcrumb. A plan may contain only sections to restamp a finished deck. This example starts after a cover and agenda.
 
 ~~~json
 {"sections": [

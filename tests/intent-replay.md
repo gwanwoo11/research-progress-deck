@@ -34,4 +34,8 @@ For A, approve the proposed outline and ask for the editable deck. In a paired t
 
 On a changed figure slide, cover the body and describe what the picture alone establishes. Uncover the body and identify the additional reason, judgment or decision rule the reader now has. Check it against the source notes. For a result with repeated events, ask what counts as one observation and whether the denominator matches that answer on both sides.
 
+For a staged talk, locate the first visible explanation of the change and its rationale. Trace one labeled handoff from the named pipeline to the approved stage header and its local count. Read each following detail page as an answer to one question. Check a repeated figure for a new focus and neighboring pages for repeated justifications. In a targeted continuation, apply these checks within the requested scope.
+
+On a changed evidence figure, ask the reader to point to the relevant feature at presentation size. For a paired view, check that the same marking locates its counterpart without covering either observation.
+
 Record page numbers and any place the reader has to guess. Correct that passage or display and reread its neighbors.
