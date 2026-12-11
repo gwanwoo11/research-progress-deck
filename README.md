@@ -2,11 +2,13 @@
 
 An Agent Skill for editable PowerPoint research presentations. Revise a few slides, continue the previous review, or build an update from a different PPTX or POTX template. Includes Korean writing guidance and an editable research presentation template.
 
+Write skill instructions, reference guides and usage examples in English. The skill asks questions in the user's language and writes slides in the requested presentation language.
+
 ## Start with a topic
 
 Research slides are written to be read without the speaker. The skill plans explanatory bullets and their evidence display together. The bullets state what matters and the display lets the reader inspect it.
 
-A rough request such as “이 폴더로 다음 랩 세미나 PPT 만들어 줘” is enough to start. The skill reads your materials and previous decisions, then turns unresolved choices into concrete alternatives. After the topic is clear, it asks only for missing audience or purpose decisions using a multiple-choice picker. Each option shows how the opening or main comparison would change. Before choosing layouts, it sketches how the opening question leads to the investigation and the evidence that answers it. For an editable first draft, once audience and purpose are clear or delegated, the skill researches the background, checks the basis for the findings and delivers the PPTX in the same workflow. Ask to approve the outline first when you want that checkpoint. It proposes Introduction and Background lengths with reasons tied to those answers. For a full talk with outline review, it shows the researched contents and key visuals for a second decision, then builds the approved deck. A missing experiment stays visible in the draft under the original talk objective. For connections, hierarchy, or study groups it draws the structure on the slide. It uses flow diagrams for sequence, charts for quantitative patterns, and editable tables for side-by-side comparisons and exact lookups. Content slides use a compact noun-phrase title, main bullets with supporting detail, and the most specific approved agenda heading with a smaller local count such as `Introduction 2/3` or `2.1 Sample selection 1/2`. Korean copy uses lexical noun endings. For a targeted slide edit, give the slide and requested change directly. [Topic-to-deck workflow](plugins/research-progress-deck/skills/research-progress-deck/references/topic-to-deck.md)
+A rough request such as “Use this folder to make slides for my next lab seminar.” is enough to start. The skill reads your materials and previous decisions, then turns unresolved choices into concrete alternatives. After the topic is clear, it asks only for missing audience or purpose decisions using a multiple-choice picker. Each option shows how the opening or main comparison would change. Before choosing layouts, it sketches how the opening question leads to the investigation and the evidence that answers it. For an editable first draft, once audience and purpose are clear or delegated, the skill researches the background, checks the basis for the findings and delivers the PPTX in the same workflow. Ask to approve the outline first when you want that checkpoint. It proposes Introduction and Background lengths with reasons tied to those answers. For a full talk with outline review, it shows the researched contents and key visuals for a second decision, then builds the approved deck. A missing experiment stays visible in the draft under the original talk objective. For connections, hierarchy, or study groups it draws the structure on the slide. It uses flow diagrams for sequence, charts for quantitative patterns, and editable tables for side-by-side comparisons and exact lookups. Content slides use a compact noun-phrase title, main bullets with supporting detail, and the most specific approved agenda heading with a smaller local count such as `Introduction 2/3` or `2.1 Sample selection 1/2`. Korean copy uses lexical noun endings. For a targeted slide edit, give the slide and requested change directly. [Topic-to-deck workflow](plugins/research-progress-deck/skills/research-progress-deck/references/topic-to-deck.md)
 
 The title names the page topic. The figure shows the sequence, relationship or measured difference. The body explains why the team made the change, what the evidence supports or how it affects the next decision. In a progress review, the previous and current work answer the same questions about scope, method or outcome. The opening explains what changed and why the team chose it. When stages depend on one another, a named pipeline shows what each stage passes on. Each detail slide then answers its own question under its stage heading. Labels and highlights on figures show the audience where to look for the evidence. The closing comparison uses today's state as the starting point for the next check.
 
@@ -48,7 +50,7 @@ For a file-based Agent Skills host, install the [skill folder](plugins/research-
 
 For maintainers, change the version in both [the Codex manifest](plugins/research-progress-deck/plugin.json) and [the Claude Code manifest](plugins/research-progress-deck/.claude-plugin/plugin.json) when publishing changes to the packaged skill. Both hosts install the same skill files.
 
-For example: “이 폴더로 랩세미나 PPT 초안까지 한 번에 만들어줘. 청중은 기존 방식만 아는 동료들이고, 새 방법을 택한 이유와 실제로 확인된 개선 범위를 보여주고 싶어.” Project notes, data and prior slides are sufficient inputs. The bundled evidence guide covers research framing, source checks and limits on conclusions.
+For example: “Use this folder to draft a lab seminar deck in Korean. My colleagues know the old method. Show why we chose the new one and which improvements the data support.” Project notes, data and prior slides are sufficient inputs. The bundled evidence guide covers research framing, source checks and limits on conclusions.
 
 ## Register a reusable template
 
@@ -56,7 +58,7 @@ Attach an example PPTX or POTX and invoke the skill, or ask it to analyze the de
 
 For a one-off deck, try a request like this.
 
-> 지난 회차.pptx는 내용 참고용입니다. 새 기관 양식.potx의 글꼴과 차트 위치를 사용해 평가 결과.xlsx의 비교 조건과 표본 수를 담은 결과 슬라이드 한 장을 만들어 주세요. 수치 출처는 발표자 노트에 남겨 주세요.
+> Use Last Review.pptx as the content reference. Create one results slide using the fonts and chart placement from New Template.potx. Include the comparison conditions and sample sizes from Evaluation Results.xlsx, and give the sources of the numbers in the speaker notes.
 
 ## Use a manuscript or research notes
 

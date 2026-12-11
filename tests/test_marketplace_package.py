@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class MarketplacePackageTest(unittest.TestCase):
+    def test_published_guides_do_not_reintroduce_korean_prose(self):
+        skill = ROOT / "plugins/research-progress-deck/skills/research-progress-deck"
+        guides = [ROOT / "README.md", ROOT / "tests/intent-replay.md", skill / "SKILL.md"]
+        for guide in (skill / "references").glob("*.md"):
+            if not guide.name.endswith("-profile.md"):
+                guides.append(guide)
+        for guide in guides:
+            with self.subTest(guide=guide.name):
+                self.assertNotRegex(guide.read_text(encoding="utf-8"), r"[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7ff]")
+
     def test_both_marketplaces_install_the_same_version_and_skill(self):
         codex = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
         claude = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))

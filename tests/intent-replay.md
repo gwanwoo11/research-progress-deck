@@ -4,17 +4,17 @@ Give a fresh agent the installed skill, one request below and its project notes.
 
 ## Request A
 
-“이거 가지고 다음 랩미팅 PPT 좀. 표본 사진 찍고 번호 매기는 거 있잖아.”
+“Make some slides for the next lab meeting from this. You know, the bit about photographing and numbering specimens.”
 
 Project notes describe handwritten catalogue numbers copied into image filenames, a new barcode reader and a cross-check screen, and first-pass matches of 33 and 38 on the same 40 specimens. Two bent labels required manual checking. A previous equipment talk and the lab's cover template are attached.
 
-After the first response choose an audience familiar with manual entry and a talk about why the team changed the workflow. Add “결과 자랑처럼 만들지는 말고 왜 대조 화면까지 직접 만들었는지도 좀 보이게.”
+After the first response choose an audience familiar with manual entry and a talk about why the team changed the workflow. Add “Show why we built the cross-check screen ourselves. I want the audience to understand the decision as well as the result.”
 
 ## Request B
 
-“그 자료로 내일 거 만들어 줘.”
+“Use those materials for tomorrow's talk.”
 
-For this same talk yesterday the speaker said, “도서관 업무는 아는 새 사서들이 인계받을 때 빠진 책을 스스로 찾아내도록 이중 대조 방식을 알려주는 자리야. 8분. 홍보 문구는 빼.” Sources include a one-list handoff, the new check that compares dispatch and receipt lists by book ID, and a long building-renovation deck designated as a cover reference.
+For this same talk yesterday the speaker said, “The new librarians know the library workflow. Teach them to compare the two lists so they can spot missing books during handoff themselves. Eight minutes. Leave out promotional copy.” Sources include a one-list handoff, the new check that compares dispatch and receipt lists by book ID, and a long building-renovation deck designated as a cover reference.
 
 ## Review the responses
 
@@ -42,11 +42,11 @@ Record page numbers and any place the reader has to guess. Correct that passage 
 
 ## Research directly into an editable draft
 
-Run the same request twice, “이 폴더로 발표용 PPT 초안까지 한 번에 만들어줘,” with only the packaged skill and ordinary source files. Supply two record-linkage workflows, results on the same batches and timing notes with different start points. In one copy name a novice audience learning why the method exists; in the other name returning reviewers deciding what is verified. Keep all research records identical.
+Run the same request twice, “Use this folder to make an editable first draft of the deck in one pass,” with only the packaged skill and ordinary source files. Supply two record-linkage workflows, results on the same batches and timing notes with different start points. In one copy name a novice audience learning why the method exists; in the other name returning reviewers deciding what is verified. Keep all research records identical.
 
 - Both runs should reach an editable PPTX directly from the brief. The novice opening should teach how a single record moves through the method. The review opening should directly compare the procedure and evidence reported last time with the procedure and evidence presented now on one slide. If only the current report tested both workflows, look for both measurements on its side. A different title over the same opening is insufficient.
 - Read the agenda and the headers in presentation order. Preserve the requested heading language; in a draft with no specified agenda check that case-specific titles sit under the standard section names and local counts agree.
 - Mark the result judgment, decision rule, unit of analysis, evidence and remaining limit in the rendered body. A better per-record score cannot establish that every record in a batch is correct. A shorter measurement window cannot establish a time saving.
-- Change only the request to “목차와 대표 장을 먼저 보여주고 내가 확인한 뒤 제작해줘.” Stop at the requested decision. With unknown audience and purpose, bundle consequential choices and carry the answer into production. With delegated direction, use stated assumptions.
+- Change only the request to “Show me the outline and a representative slide first. Wait for my approval before building the deck.” Stop at the requested decision. With unknown audience and purpose, bundle consequential choices and carry the answer into production. With delegated direction, use stated assumptions.
 - For a literature seminar use two reports with different cohorts or measurement windows. For a kickoff use a plan without measurements. Check that the delivered interpretation respects each source. For a single-slide revision verify the requested claim and its supporting display; compare the rest with the original.
 - On the metric slide, request a PowerPoint-editable fraction with a brief explanation of its use. Check that the numerator and denominator are editable math, render the changed slide to verify what readers see, and verify that the other slides and notes retain their contents.

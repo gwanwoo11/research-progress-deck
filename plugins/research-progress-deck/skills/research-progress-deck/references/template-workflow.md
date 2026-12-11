@@ -35,7 +35,7 @@ python scripts/edit_deck.py BASE.pptx RESULT.pptx --plan PLAN.json
     {
       "slide": 3,
       "edits": [
-        {"shape": {"id": 5}, "find": "[L1 대분류]", "text": "동일 조건 반복 평가 [1]"}
+        {"shape": {"id": 5}, "paragraph": 2, "text": "Repeated evaluation under the same conditions [1]"}
       ],
       "notes": ["[1] Evaluation record, n=12, paired conditions."]
     },
@@ -43,7 +43,7 @@ python scripts/edit_deck.py BASE.pptx RESULT.pptx --plan PLAN.json
       "duplicate": 4,
       "after": 4,
       "edits": [
-        {"shape": {"id": 5}, "paragraph": 1, "text": "새 평가 결과"},
+        {"shape": {"id": 5}, "paragraph": 1, "text": "New evaluation results"},
         {"shape": {"id": 6}, "picture": "figure.png"}
       ],
       "notes": ["Evidence from the current experiment record."]
