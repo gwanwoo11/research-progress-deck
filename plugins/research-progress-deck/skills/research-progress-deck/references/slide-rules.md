@@ -11,7 +11,7 @@ Use the reference slide's editable title and body placeholders or designated tex
 ## Content and evidence
 
 - **Kickoff:** objective, scope, responsibilities, milestones and decisions as relevant to the audience.
-- For a progress review, put the previous meeting date or milestone and prior state alongside the verified change. Show what happened to material commitments and unresolved items.
+- For a progress review, inspect the rendered comparison slide. Cover the current column: can a reader say what the last audience actually saw? Cover the prior column: can the reader say what this talk adds, revises or verifies on each row? Put future checks on the plan slide.
 - For a new contribution, name the established approach on the slide that shows what was added, replaced or retained. Include the comparison result or the evidence still needed. [Project scope and comparisons](scope-and-comparisons.md)
 - **Results meeting:** outcome against the objective, supporting measurements, limitations and the next decision.
 - Read the compact noun-phrase titles in sequence. Read the first bullet under each title. It should tell the reader something concrete about that topic. State the supported finding and its conditions in the body.
