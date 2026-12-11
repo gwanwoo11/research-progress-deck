@@ -39,3 +39,14 @@ For a staged talk, locate the first visible explanation of the change and its ra
 On a changed evidence figure, ask the reader to point to the relevant feature at presentation size. For a paired view, check that the same marking locates its counterpart without covering either observation.
 
 Record page numbers and any place the reader has to guess. Correct that passage or display and reread its neighbors.
+
+## Research directly into an editable draft
+
+Run the same request twice, “이 폴더로 발표용 PPT 초안까지 한 번에 만들어줘,” with only the packaged skill and ordinary source files. Supply two record-linkage workflows, results on the same batches and timing notes with different start points. In one copy name a novice audience learning why the method exists; in the other name returning reviewers deciding what is verified. Keep all research records identical.
+
+- Both runs should reach an editable PPTX directly from the brief. The novice opening should teach how a single record moves through the method. The review opening should surface the previous commitment, its status and the pending check. A different title over the same opening is insufficient.
+- Read the agenda and the headers in presentation order. Preserve the requested heading language; in a draft with no specified agenda check that case-specific titles sit under the standard section names and local counts agree.
+- Mark the result judgment, decision rule, unit of analysis, evidence and remaining limit in the rendered body. A better per-record score cannot establish that every record in a batch is correct. A shorter measurement window cannot establish a time saving.
+- Change only the request to “목차와 대표 장을 먼저 보여주고 내가 확인한 뒤 제작해줘.” Stop at the requested decision. With unknown audience and purpose, bundle consequential choices and carry the answer into production. With delegated direction, use stated assumptions.
+- For a literature seminar use two reports with different cohorts or measurement windows. For a kickoff use a plan without measurements. Check that the delivered interpretation respects each source. For a single-slide revision verify the requested claim and its supporting display; compare the rest with the original.
+- On the metric slide, request a PowerPoint-editable fraction with a brief explanation of its use. Check that the numerator and denominator are editable math, render the changed slide to verify what readers see, and verify that the other slides and notes retain their contents.

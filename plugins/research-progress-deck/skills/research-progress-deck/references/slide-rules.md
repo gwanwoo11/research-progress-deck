@@ -44,6 +44,12 @@ Use PowerPoint shapes and connectors when component-level editing is needed, or 
 
 Decide which feature the audience should find, which change or relationship it shows, and what that supports. Put a direct label, outline, arrow or inset beside the relevant feature when it is hard to find. Keep the mark clear of the underlying evidence and check it at presentation size. In a comparison, mark corresponding locations the same way on both sides. When a local change matters because of a system-level response, identify both and explain their relationship in the body to the extent supported by the evidence. A readable existing label or a single unmistakable trace can already direct attention.
 
+## Equations, diagrams and table fit
+
+Use a native editable equation (PowerPoint's equation editor or Office Math) for a fraction, sum or other structured expression. Render it at slide size to check subscripts, denominators and symbols. Define unfamiliar terms in the existing body and show where the quantity enters the method or the decision. If a host can only display a rendered expression, keep the editable source with the working files and disclose that limitation.
+
+Use the cover's title, occasion and presenter slots for their stated roles. Add a subtitle only when it gives the audience a distinct piece of information. Keep comparable body levels at consistent sizes. When the user requests a size increase, apply it across the affected layouts, reflow and split crowded slides as needed. Fit rows to wrapped content with modest vertical padding; align headers consistently and center a below-table caption directly under its own table unless the template prescribes another position. In architecture figures follow a complete route at presentation scale. Reroute crossing connectors, split a dense view or repeat a labelled node if the destination is ambiguous. Put explanatory sentences in the body placeholders.
+
 ## Layout and charts
 
 - Reuse a matching slide or layout. Retain fonts, hierarchy, bullets, spacing and existing shapes for targeted edits. Use L1/L2 where the template has those levels. Shorten or split text when it overflows.
