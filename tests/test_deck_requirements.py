@@ -49,6 +49,27 @@ class ReviewTest(unittest.TestCase):
         previous.write_text(json.dumps(self.data), encoding="utf-8")
         return previous
 
+    def test_unfinished_interview_prevents_verified_delivery(self):
+        self.data["brief"] = {"topic": "Catalogue accuracy", "rounds": []}
+        result = self.check()
+        self.assertTrue(any("audience" in p for p in result["problems"]))
+        self.data["brief"].update(audience="New staff", purpose="Teach matching",
+                                  focus="Missing IDs", scope="One batch",
+                                  story="Walk through one specimen", evidence="Register",
+                                  outline_approved=False)
+        self.assertTrue(self.check()["problems"])
+        self.data["brief"]["outline_approved"] = True
+        result = self.check()
+        self.assertTrue(any("slide 7: visual review required" in p for p in result["problems"]))
+        self.data["visual_review"] = [
+            dict(slides=[4, 5, 6], reason="The source template requires wide comparison panels below the text."),
+            dict(slides=[7, 8, 9], reason="Readers compare the same criteria across each pair of columns."),
+        ]
+        self.assertEqual(self.check()["problems"], [])
+        previous = self.save_previous()
+        del self.data["brief"]
+        self.assertIn("brief", self.check(previous_requirements=previous)["problems"][0])
+
     def test_revision_requires_previous_or_explicit_first_record(self):
         self.assertNotIn("previous_requirements", validate(self.deck, original=self.deck))
         self.assertEqual(self.check()["previous_requirements"], "not checked")

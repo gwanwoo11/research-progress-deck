@@ -1,5 +1,17 @@
 {
   "korean_style": true,
+  "requested_text": [],
+  "visual_review": [],
+  "brief": {
+    "topic": "",
+    "audience": "",
+    "purpose": "",
+    "focus": "",
+    "scope": "",
+    "story": "",
+    "evidence": "",
+    "rounds": []
+  },
   "reviewed_sha256": "",
   "requirements": [
     {

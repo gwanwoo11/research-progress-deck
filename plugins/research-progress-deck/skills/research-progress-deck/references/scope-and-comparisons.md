@@ -6,7 +6,7 @@ Start with the project objective and period or release that the talk covers. Ins
 
 Before the first choice, give the user a compact map of the starting point, material workstreams, their dependencies or intermediate milestones, the available evidence and the main open question. Use the project's own terms. With only a topic, give a provisional map based on the question and label the unknowns. Distinguish proposed avenues of investigation from work actually performed.
 
-Use the purpose question for the confirmed topic to offer one direction that tells the whole project story. Give the other a genuinely different audience decision or emphasis, while retaining the context needed to judge it. Explain what each puts in the foreground and what it compresses. At outline approval, place each material workstream in the main talk, appendix, or an explicit deferral with a reason. Keep essential transitions and the decisive comparison in the main talk. A short slot calls for grouping and variable depth. Expand to finer detail when time and evidence warrant it.
+When the purpose is unclear, offer a direction that tells the whole project story. Give the other a genuinely different audience decision or emphasis, while retaining the context needed to judge it. Explain what each puts in the foreground and what it compresses. When planning the outline, place each material workstream in the main talk, appendix, or an explicit deferral with a reason. Keep essential transitions and the decisive comparison in the main talk. A short slot calls for grouping and variable depth. Expand to finer detail when time and evidence warrant it.
 
 ## What is the comparison?
 

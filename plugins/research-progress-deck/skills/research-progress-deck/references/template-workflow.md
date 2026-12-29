@@ -17,7 +17,7 @@
 
 Include the profile name, source deck location or an available reference, the source version or SHA-256, page size, fonts, palette and any confirmed display conventions. Record reusable roles, their slide IDs and display numbers or master/layout identifiers, editable slot IDs or names, and elements to preserve. Include only the approved style and mapping. Leave example text, data and notes in the source deck unless the user explicitly requests them in the template.
 
-For later work, use the approved profile and its source deck together. Save in the project, with its existing workspace rules and access scope. When the reference changes, compare the current source with the profile and request confirmation before saving changes that affect the approved layout or style. Use a confirmed profile directly for a one-off edit. A new talk using the profile still needs its direction and researched outline confirmed.
+For later work, use the approved profile and its source deck together. Save in the project, with its existing workspace rules and access scope. When the reference changes, compare the current source with the profile and request confirmation before saving changes that affect the approved layout or style. Use a confirmed profile directly for a one-off edit. For a new talk using the profile, run the [brief check](topic-to-deck.md#adaptive-interview). A complete brief needs only a short recap unless the user requested approval.
 
 ## Editing
 
@@ -70,6 +70,8 @@ An optional `sections` list updates existing section headers **after** slide ins
 Map every section in the final talk. Exclude cover and agenda from the ranges. The editor counts presented slides in each range and writes the fraction as a separate run in the existing single-paragraph header. Choose a counter size visibly smaller than the inherited section label in the reference render. For mixed layouts with different header slots within a section, use a presentation editor and verify the same local sequence.
 
 ## Slot-sized figures
+
+For a flow or complex structure, choose a left-body/right-picture layout when available. Inspect the picture slot with `scripts/deck_inventory.py` and read the actual theme and accents with `python scripts/deck_palette.py TEMPLATE.pptx`. Write a separate diagram script in the working directory. Size the SVG viewBox to the slot aspect ratio, use the deck's colors and leave the canvas transparent. Export the same artwork as a transparent PNG and insert the pair with the picture edit above. Keep the script with the working files. Check the embedded vector and the rendered preview for clipping, label size, contrast and arrow direction. Use native PowerPoint tables and charts with editable data for comparisons and trends.
 
 Use the width and height from the target slot when generating custom data figures. Map figure roles to the deck colors and use `figure_style.style_context(palette=...)` around plot construction. Pass actual event times to `mark_events` and choose the time alignment from the research protocol. Keep the figure's data and source code with the working materials.
 

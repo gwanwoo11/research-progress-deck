@@ -11,6 +11,8 @@ from zipfile import BadZipFile
 from deck_inventory import inventory_shapes, layout_info
 from deck_package import A, Deck, paragraph_text, q
 from deck_requirements import review
+from deck_visuals import audit, review_problems
+from slide_cleanliness import check_slide, original_boxes, requested_text
 
 BRACKET = re.compile(r"\[([^\[\]\r\n]+)\]")
 CITATION = re.compile(r"\d+(?:\s*[,–—-]\s*\d+)*")
@@ -190,8 +192,10 @@ def validate(path, original=None, changed=(), allow_reorder=False, allow_removed
     with Deck(path) as deck:
         problems = package_problems(deck)
         slides = list(deck.slides())
+        originals = None
         if original:
             with Deck(original) as baseline:
+                originals = original_boxes(baseline)
                 baseline_problems, scope, pairs = compare_baseline(
                     deck, baseline, set(changed), allow_reorder, allow_removed, strict_assets)
             problems.extend(baseline_problems)
@@ -199,6 +203,9 @@ def validate(path, original=None, changed=(), allow_reorder=False, allow_removed
                 problems.extend(compare_renders(*previews, pairs, prefix))
         else:
             scope = {slide.number for slide in slides}
+        record = json.loads(requirements.read_text(encoding="utf-8-sig")) if requirements is not None else None
+        if requirements is not None and not isinstance(record, dict):
+            raise ValueError("expected a requirements object")
         for slide in slides:
             if slide.number not in scope:
                 continue
@@ -209,7 +216,15 @@ def validate(path, original=None, changed=(), allow_reorder=False, allow_removed
                 problems.append(f"slide {slide.number}: unresolved template tokens: {', '.join(sorted(found))}")
         report = {"slides": len(slides), "checked_output_slides": sorted(scope), "problems": problems}
         if requirements is not None or korean_style:
-            report.update(review(deck, slides, scope, requirements, korean_style, problems, previous_requirements))
+            report.update(review(deck, slides, scope, record, korean_style, problems, previous_requirements))
+        allowed = requested_text(record or {})
+        for slide in slides:
+            if slide.number in scope:
+                problems.extend(check_slide(deck, slide, allowed, originals))
+        report["visual_review"] = audit(deck, slides)
+        problems.extend(review_problems(report["visual_review"]["review_slides"], scope,
+                                        (record or {}).get("visual_review", []),
+                                        require_review="brief" in (record or {})))
         return report
 
 

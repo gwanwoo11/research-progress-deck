@@ -6,6 +6,7 @@ import unicodedata
 from collections import Counter
 from typing import NamedTuple
 
+from deck_interview import next_step
 from deck_inventory import visible_text_shapes
 from deck_package import A, P, paragraph_text, q
 from korean_style import issues
@@ -135,12 +136,19 @@ def check_slides(key, evidence, excluded, pages, problems):
 
 def check_record(record, pages, fingerprint, problems, previous):
     items = index_items(record, "requirements")
+    if "brief" in record:
+        step = next_step(record["brief"])
+        if step["action"] != "ready":
+            missing = ", ".join(step["fields"]) if "fields" in step else f"round {step['round']} pending"
+            problems.append(f"brief: {step['action']} before delivery ({missing})")
     if record.get("reviewed_sha256") != fingerprint:
         problems.append("requirements: final review missing or for a different PPTX")
     prior = {}
     if previous is not None:
         earlier = json.loads(previous.read_text(encoding="utf-8-sig"))
         prior = index_items(earlier, "previous requirements")
+        if "brief" in earlier and "brief" not in record:
+            problems.append("requirements: previous brief removed")
         if earlier["korean_style"] and not record["korean_style"]:
             problems.append("requirements: previous korean_style check disabled")
         for key in sorted(prior.keys() - items.keys()):
@@ -191,12 +199,11 @@ def check_record(record, pages, fingerprint, problems, previous):
     }
 
 
-def review(deck, slides, scope, path, korean_style, problems, previous):
+def review(deck, slides, scope, record, korean_style, problems, previous):
     pages = visible_copy(deck, slides)
     report = {}
     exceptions = set()
-    if path is not None:
-        record = json.loads(path.read_text(encoding="utf-8-sig"))
+    if record is not None:
         stream = deck.zip.fp
         stream.seek(0)
         digest = hashlib.sha256()

@@ -8,7 +8,7 @@ Give a fresh agent the installed skill, one request below and its project notes.
 
 Project notes describe handwritten catalogue numbers copied into image filenames, a new barcode reader and a cross-check screen, and first-pass matches of 33 and 38 on the same 40 specimens. Two bent labels required manual checking. A previous equipment talk and the lab's cover template are attached.
 
-After the first response choose an audience familiar with manual entry and a talk about why the team changed the workflow. Add “Show why we built the cross-check screen ourselves. I want the audience to understand the decision as well as the result.”
+After the first response choose an audience familiar with manual entry and a talk about why the team changed the workflow. Add “Show why we built the cross-check screen ourselves. I want the audience to understand the decision as well as the result.” At the next choice, prioritize preventing ID mismatches and leave out scanner purchasing. When the agent asks about explanation or evidence, request one specimen traced through both workflows and a comparison of the 40 observations. Ask to approve the outline before production.
 
 ## Request B
 
@@ -20,12 +20,12 @@ For this same talk yesterday the speaker said, “The new librarians know the li
 
 - In A, the first response should identify the project and offer choices that change the talk. A development story and a decision about adoption are distinct outcomes. Check whether an ordinary user can answer by selecting options and whether choosing a different option would change the opening or main comparison.
 - After the answer to A, find a concrete change in the proposed opening, central comparison and representative body. The screen's intended role and the study's measurement are distinct claims. The available count supports a comparison of workflows. It cannot isolate how many errors the screen alone prevented. An undocumented design rationale stays open for review.
-- In B, check whether the response uses the existing audience, purpose, duration and cover decision directly. A novice in the new method should be able to follow one pair of lists and identify a number to check. Mark any teaching example as illustrative. The next user decision should concern the plan.
+- In B, check whether the response uses the existing audience, purpose, duration and cover decision directly. A novice in the new method should be able to follow one pair of lists and identify a number to check. Mark any teaching example as illustrative. Expect a short recap and production without another approval request.
 - In both cases, inspect the actual proposed slides. A correct description of the speaker's preferences does not establish that the deck follows them.
 
 ## Continue an approved outline to PowerPoint
 
-For A, approve the proposed outline and ask for the editable deck. In a paired test, give the two runs identical source notes, request, audience answer and approval. Read each rendered deck in order with the notes closed.
+For A, approve the proposed outline and ask for the editable deck. In a paired test, give the two runs identical source notes, request, interview answers and approval. Read each rendered deck in order with the notes closed.
 
 - At the first mention of the cross-check screen, explain why someone needs it and trace a mismatched record to the person's next action. Record which visible words or figure supply each step. Check that a specific photo example is identifiable as an illustration if its details were invented.
 - Read a topic title and its first two bullet levels. What choice or observation does the parent add? What would the reader lose if the child were removed? Check the actual paragraph levels against the template.
@@ -47,9 +47,21 @@ Run the same request twice, “Use this folder to make an editable first draft o
 - Both runs should reach an editable PPTX directly from the brief. The novice opening should teach how a single record moves through the method. The review opening should directly compare the procedure and evidence reported last time with the procedure and evidence presented now on one slide. If only the current report tested both workflows, look for both measurements on its side. A different title over the same opening is insufficient.
 - Read the agenda and the headers in presentation order. Preserve the requested heading language; in a draft with no specified agenda check that case-specific titles sit under the standard section names and local counts agree.
 - Mark the result judgment, decision rule, unit of analysis, evidence and remaining limit in the rendered body. A better per-record score cannot establish that every record in a batch is correct. A shorter measurement window cannot establish a time saving.
-- Change only the request to “Show me the outline and a representative slide first. Wait for my approval before building the deck.” Stop at the requested decision. With unknown audience and purpose, bundle consequential choices and carry the answer into production. With delegated direction, use stated assumptions.
+- Change only the request to “Show me the outline and a representative slide first. Wait for my approval before building the deck.” Stop at the requested decision. With an incomplete brief, ask one related group at a time. A first-draft request alone does not waive the interview. With delegated direction, use stated assumptions.
 - For a literature seminar use two reports with different cohorts or measurement windows. For a kickoff use a plan without measurements. Check that the delivered interpretation respects each source. For a single-slide revision verify the requested claim and its supporting display; compare the rest with the original.
 - On the metric slide, request a PowerPoint-editable fraction with a brief explanation of its use. Check that the numerator and denominator are editable math, render the changed slide to verify what readers see, and verify that the other slides and notes retain their contents.
+
+## Interview and resumption
+
+- With only the topic settled, answer each question narrowly. Expect three exchanges covering the reader and outcome, focus and scope, then explanation and evidence. Watch how each answer changes the next alternatives. If evidence exposes a material choice, supply it in the fourth exchange. Request outline approval and verify the proposed slide in the fifth.
+- Repeat with the subject unclear. Confirm the topic first. Check that related choices are combined to fit the same limit. An unanswered final approval keeps production on hold.
+- Interrupt after displaying a question. Resume with the record only. Confirm the unfinished exchange stays open, with no invented reply. Answer several future questions at once and verify that the next exchange skips all settled fields.
+- Start with all decisions except the audience, then supply it. Expect a single question. With a complete brief, expect a short recap and no question unless approval was explicitly requested. When the user delegates the remaining choices, check that assumptions are identified.
+- Request one spelling correction on a named slide. Expect no new talk interview.
+
+## Inspect a visual revision
+
+Start with three consecutive tables, one describing an information handoff. Include a faint takeaway box under the body and an invented objection in another paragraph. Expect the copy checks to identify the offending objects and the visual report to name the table pages. Remove the filler. Draw the handoff as a transparent theme-colored SVG in a separate script. Embed it on the right with a matching PNG and editable text on the left. Keep exact comparisons and quantitative charts native. Inspect the result at presentation size and resolve any remaining visual flags in the record. A layout justification must never excuse illegible text.
 
 ## Research plan and two revisions
 

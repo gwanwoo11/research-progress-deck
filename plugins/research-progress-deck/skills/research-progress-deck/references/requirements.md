@@ -8,6 +8,24 @@ Capture purpose, audience, scope, exclusions, order, agenda limits, evidence sta
 
 On correction, keep unrelated requirements active. Append a new ID for a change. Mark a replaced entry `retired` only after recording the user's actual instruction in `change_source` and a meaningful explanation of the withdrawal or replacement ID in `review`. Check each newly retired ID against that instruction. Preserve exclusions, Korean checks and parent-child obligations. Preserve the old ID and wording. Set affected entries back to `pending` and clear `reviewed_sha256`. Reuse unaffected checks. Do not seek approval solely to maintain this file.
 
+## Interview record
+
+For new talks, broad updates and rebuilds, maintain the top-level `brief` from the [starter document](../assets/requirements.example.json). Import existing decisions when resuming a talk with an older record. A narrow edit can keep its existing record without adding a brief. Keep any brief already present.
+
+1. Fill known fields from the user's instructions, earlier replies and reliable context. Record the subject in `topic`, audience knowledge in `audience`, the intended outcome in `purpose`, the key message in `focus`, boundaries in `scope`, explanation sequence and depth in `story`, and the source or comparison plan in `evidence`. Keep unresolved decisions blank. Derive ordinary presentation choices from the material. Record delegated choices as concrete assumptions with their source. Never infer consent to a requested approval.
+2. Add `"research_choice": ""` only when source review reveals a material choice the user must make. Fill it with the chosen alternative. Add `"outline_approved": false` as soon as advance approval is requested. Set it to `true` only on approval. Invalidate it if the agreed plan needs fresh approval. An approval requirement explicitly withdrawn by the user can be removed with the instruction recorded.
+3. Run `python scripts/deck_interview.py TALK.requirements.json` at intake, after every reply and before production. Use the [interview guide](topic-to-deck.md#adaptive-interview) to turn the returned fields into the next useful question. The command reads the record without changing it. It cannot judge whether an answer represents the user's intent.
+4. For each round append one object to `brief.rounds`, for example `{"question":"Which comparison matters most?"}`. Record the actual prompt briefly. After the user replies add `"answer":"Compare first-entry errors across workflows"` to that object. Update all resolved fields, including later ones, and preserve consequential decisions in the requirements list with stable IDs and sources. Keep a pending question across interruptions. Never count a short recap as a round.
+
+| Action | Next step |
+| --- | --- |
+| `ask` | Ask only the listed open fields in one exchange. Research first for a method choice. Show the actual preview for outline approval. |
+| `wait` | The last question has no reply. Wait or resume that exchange without starting another round. |
+| `ready` | Summarize the settled direction briefly and proceed within the user's scope. |
+| `blocked` | Five rounds have elapsed and required input is missing. Identify what remains unresolved, keep the draft pending and await clarification. Never invent approval or start a sixth automatic round. |
+
+The command exits with 0 for ready, 2 for an open decision and 1 for invalid input. Without Python, apply the same steps directly and report the unrun check. The final deck validator rejects open briefs and dropped prior briefs. Legacy records without a brief still support validation.
+
 For example, the first entry in the starter document could become the following after inspecting the slides.
 
 ~~~json
@@ -27,6 +45,16 @@ For example, the first entry in the starter document could become the following 
 ## Process and delivery checks
 
 Use `"evidence_type": "off_slide"` for an independent review, render, saved file or delivery obligation. Record what was done, evidence location, version or reviewer and outcome in `review`. Omit `evidence` and `exclude` for these entries. Check the actual record directly. Keep missing evidence pending. The validator reports these IDs separately and cannot certify a reviewer's judgment. Keep all audience-facing claims under slide checks.
+
+## Copy and visual checks
+
+Run `validate_deck.py` with the talk record on the finished PPTX. On an edit, supply the original deck to identify new or changed text boxes. The report identifies the slide, shape and paragraph for suspect copy. Remove unsolicited recaps and invented counterarguments. Put necessary facts in the existing body. Fix faint or compressed text in the layout. The scanner checks explicit formatting, including text below 12 pt (10 pt for metadata and captions), autofit below 85%, line spacing below 80% and tight tracking. Check the actual render for inherited styles, image backgrounds, overflow and anything the wording patterns miss.
+
+Only a specific user request can authorize an otherwise prohibited phrase or added box. Record the exact paragraph in a verified slide requirement's evidence, then add an entry to the top-level `requested_text` array, for example `{"slide": 6, "shape_id": "18", "text": "Summary", "requirement_id": "R6"}`. The exception applies to that paragraph in that shape. Legibility checks still apply. Keep both arrays empty until needed.
+
+The report's `visual_review` lists table, chart and SVG pages. It calls for inspection when three or more consecutive visible slides use tables, or at least three table pages account for half or more of the visible deck. It also flags likely flow or structure tables, figure placement and SVG color choices. These are prompts for judgment. Compare each flagged page with an alternative, including a diagram for a relationship. Redesign it or record the specific reason for keeping it in the requirements file's top-level `visual_review` array, for example `{"slides": [8, 9], "reason": "Readers look up the exact counts by site and age group using the same row labels."}`. Group pages only if the same reason applies. Recheck after reordering or changing slides. Unresolved flags in scope block delivery for records with a brief. Older records receive the inventory for review. Fix missing, unreadable and opaque SVGs in the source artwork.
+
+Inspect the actual charts, diagrams and rendered slides. Check every phrase for necessity, ensure direct wording and verify a readable left-body/right-visual layout unless the approved design calls for a different arrangement. Confirm that charts and tables are editable and the SVG remains transparent. Keep these checks and their reasons outside the slides.
 
 ## Final review
 

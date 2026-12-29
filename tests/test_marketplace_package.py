@@ -36,6 +36,7 @@ class MarketplacePackageTest(unittest.TestCase):
         self.assertEqual(list(package.rglob("SKILL.md")), [skill / "SKILL.md"])
         self.assertTrue((skill / "assets/progress_review_blank.pptx").is_file())
         for path in ("assets/requirements.example.json", "references/requirements.md",
-                     "scripts/deck_requirements.py", "scripts/korean_style.py"):
+                     "scripts/deck_visuals.py", "scripts/slide_cleanliness.py",
+                     "scripts/deck_interview.py", "scripts/deck_requirements.py", "scripts/korean_style.py"):
             with self.subTest(path=path):
                 self.assertTrue((skill / path).is_file())
