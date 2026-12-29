@@ -1,0 +1,60 @@
+name: Publish Research Progress Deck
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/research-progress-deck/**
+      - .agents/plugins/marketplace.json
+      - .claude-plugin/marketplace.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-deck
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install lxml
+      - run: python -m unittest discover -s tests
+
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package the tested commit and publish a versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          plugin=plugins/research-progress-deck
+          version=$(jq -er .version "$plugin/plugin.json")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::error::Release $tag already exists. Bump both plugin manifests for a new release."
+            exit 1
+          fi
+          git archive --format=zip --output=research-progress-deck.zip "HEAD:$plugin/skills"
+          git archive --format=zip --output=research-progress-deck-plugin.zip "HEAD:$plugin"
+          sha256sum research-progress-deck*.zip > SHA256SUMS
+          gh release create "$tag" research-progress-deck.zip research-progress-deck-plugin.zip SHA256SUMS \
+            --target "$GITHUB_SHA" --title "Research Progress Deck $tag" \
+            --notes "Use [marketplace installation](https://github.com/$GITHUB_REPOSITORY/blob/$tag/README.md#install-and-update) for updates. The standalone skill ZIP contains the skill folder. The plugin ZIP includes both plugin manifests. ZIP installations need manual updates."

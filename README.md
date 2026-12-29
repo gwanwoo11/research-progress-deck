@@ -2,6 +2,8 @@
 
 An Agent Skill for editable PowerPoint research presentations. Revise a few slides, continue the previous review, or build an update from a different PPTX or POTX template. Includes Korean writing guidance and an editable research presentation template.
 
+[Install with updates](#install-and-update) · [Download the skill ZIP](https://github.com/gwanwoo11/research-progress-deck/releases/latest/download/research-progress-deck.zip) · [Releases and checksums](https://github.com/gwanwoo11/research-progress-deck/releases/latest)
+
 Write skill instructions, reference guides and usage examples in English. The skill asks questions in the user's language and writes slides in the requested presentation language.
 
 ## Start with a topic
@@ -21,6 +23,15 @@ Before authoring, the skill creates a separate UTF-8 `TALK.requirements.json` in
 Run `python scripts/validate_deck.py TALK.pptx --requirements TALK.requirements.json` from the skill directory. Add `--previous-requirements OLD.requirements.json` on every revision. For a baseline edit of an undocumented deck only, pass `--first-record` and disclose that no prior record was available. Inspect newly retired IDs and off-slide evidence separately. The command fails on pending checks, missing excerpts, excluded text, a stale PPTX fingerprint or flagged Korean endings. A bare structural check remains available for diagnostics. Inspect the render for readability, bullet hierarchy and scientific meaning.
 
 ## Install and update
+
+Choose one installation method per app. The Codex and Claude Code commands below register this public GitHub repository as a marketplace. Both use the same skill from the default branch.
+
+| Installation | How updates reach you |
+| --- | --- |
+| [Codex](#codex) | Supported clients check Git marketplaces at startup. Restart the client and open a new session to load changes. |
+| [Claude Code](#claude-code) | Enable auto-update once for `gwanwoo11-deck` in the Marketplaces tab. |
+| [Skills CLI](#skills-cli) | Run `npx skills update research-progress-deck` in the same project. |
+| [Downloaded ZIP](#other-installations) | Download and install each new version manually. |
 
 ### Codex
 
@@ -44,6 +55,21 @@ claude plugin install research-progress-deck@gwanwoo11-deck
 
 For an immediate update, run `claude plugin marketplace update gwanwoo11-deck` followed by `claude plugin update research-progress-deck@gwanwoo11-deck`.
 
+### Skills CLI
+
+For [Skills CLI](https://www.skills.sh/docs/cli) users, run this in your project and select the agent that will use the skill.
+
+~~~sh
+npx skills add gwanwoo11/research-progress-deck --skill research-progress-deck
+~~~
+
+Keep the generated `skills-lock.json` with your project. To check the upstream version and update only this skill, run the following commands from that project.
+
+~~~sh
+npx skills check research-progress-deck
+npx skills update research-progress-deck
+~~~
+
 ### Move from a clone, copy or linked folder
 
 1. Locate the existing `research-progress-deck` folder in your user or project skills directories (`.agents/skills`, `.codex/skills` or `.claude/skills`). Before pulling the new layout, keep the **whole old checkout** outside those directories. This preserves edited instructions and ignored files such as `assets/local/` and `references/*-profile.md`. For a symlink or Windows junction, detach just the link from the skills directory and keep its target.
@@ -52,9 +78,11 @@ For an immediate update, run `claude plugin marketplace update gwanwoo11-deck` f
 
 ### Other installations
 
+The [latest release](https://github.com/gwanwoo11/research-progress-deck/releases/latest) includes a [standalone skill](https://github.com/gwanwoo11/research-progress-deck/releases/latest/download/research-progress-deck.zip), a [plugin package](https://github.com/gwanwoo11/research-progress-deck/releases/latest/download/research-progress-deck-plugin.zip) and SHA-256 checksums. The plugin archive has `plugin.json` at its root. The standalone archive contains one `research-progress-deck/` folder.
+
 For a file-based Agent Skills host, install the [skill folder](plugins/research-progress-deck/skills/research-progress-deck) with its `SKILL.md`, `agents/`, `references/`, `scripts/` and `assets/`. For a ChatGPT workspace that accepts skill uploads, ZIP that folder and upload it in **Plugins → Skills**. To update an uploaded copy, upload the new skill version through the workspace. [ChatGPT workspace Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Agent Skills standard](https://agentskills.io/specification)
 
-For maintainers, change the version in both [the Codex manifest](plugins/research-progress-deck/plugin.json) and [the Claude Code manifest](plugins/research-progress-deck/.claude-plugin/plugin.json) when publishing changes to the packaged skill. Both hosts install the same skill files.
+For maintainers, bump the same stable version in [the Codex manifest](plugins/research-progress-deck/plugin.json) and [the Claude Code manifest](plugins/research-progress-deck/.claude-plugin/plugin.json) with each skill change. A push to `main` that changes the package or a marketplace listing runs the [release workflow](.github/workflows/publish.yml). After the tests pass, it publishes both archives and their checksums from the tested commit. Existing release assets stay unchanged. Marketplace clients read the Git repository independently of the ZIP release.
 
 For example: “Use this folder to draft a lab seminar deck in Korean. My colleagues know the old method. Show why we chose the new one and which improvements the data support.” Project notes, data and prior slides are sufficient inputs. The bundled evidence guide covers research framing, source checks and limits on conclusions.
 
