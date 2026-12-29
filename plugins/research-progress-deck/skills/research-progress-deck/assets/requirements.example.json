@@ -1,0 +1,30 @@
+{
+  "korean_style": true,
+  "reviewed_sha256": "",
+  "requirements": [
+    {
+      "id": "R01",
+      "source": "User, initial request",
+      "requirement": "Explain the assigned task before introducing prior studies.",
+      "status": "pending",
+      "evidence": [],
+      "review": ""
+    },
+    {
+      "id": "R02",
+      "source": "User, scope correction",
+      "requirement": "Omit the negotiation agenda.",
+      "status": "pending",
+      "exclude": ["Negotiation agenda"],
+      "review": ""
+    },
+    {
+      "id": "R03",
+      "source": "User, review request",
+      "requirement": "Conduct an independent review of the finished deck.",
+      "status": "pending",
+      "evidence_type": "off_slide",
+      "review": ""
+    }
+  ]
+}

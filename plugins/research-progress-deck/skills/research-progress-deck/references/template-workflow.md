@@ -77,10 +77,11 @@ Use the width and height from the target slot when generating custom data figure
 
 ~~~text
 python scripts/render_previews.py RESULT.pptx PREVIEWS --backend auto --slides 3 4
-python scripts/validate_deck.py RESULT.pptx --original BASE.pptx --changed 3 --strict-assets --placeholders-from TEMPLATE.pptx
-python scripts/validate_deck.py RESULT.pptx --placeholders-from TEMPLATE.pptx
+python scripts/validate_deck.py RESULT.pptx --requirements TALK.requirements.json --previous-requirements OLD.requirements.json --original BASE.pptx --changed 3 --strict-assets --placeholders-from TEMPLATE.pptx
+python scripts/validate_deck.py RESULT.pptx --requirements TALK.requirements.json --placeholders-from TEMPLATE.pptx
 ~~~
 
+- Follow the [final review](requirements.md#final-review) to complete the separate record. Use the first validation command for an edit and the second for a new deck. For an undocumented original only, substitute `--first-record` for `--previous-requirements OLD.requirements.json`. For a rebuild with a prior record, add the previous record even without a baseline PPTX.
 - The original-deck comparison uses stable slide IDs, checks structural summaries and notes, and optionally compares bytes of linked images, charts and workbooks. `--changed` takes original slide numbers. Use `--allow-reorder` or `--allow-removed` only when the requested edit requires them.
 - Use `--placeholders-from` to identify bracketed tokens from the chosen template and `--token` for other exact markers. Numeric citations are allowed by default. Visually inspect example pictures, remaining sample wording and notes. Use explicit tokens if a template mixes bracketed mathematical notation and prompts.
 - Use Windows PowerPoint for maximum fidelity or LibreOffice and Poppler as the fallback. Check Korean glyphs, equations, images and charts in the actual render. Use the same renderer for comparison and inspect every changed slide.

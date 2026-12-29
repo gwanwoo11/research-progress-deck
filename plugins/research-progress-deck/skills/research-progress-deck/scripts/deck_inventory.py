@@ -3,10 +3,12 @@ import argparse
 import json
 import math
 import sys
+from copy import copy
 from zipfile import BadZipFile
 
 from deck_package import A, P, R, Deck, local, paragraph_text, q
 
+MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 SHAPES = {"sp": "text", "pic": "picture", "graphicFrame": "object",
           "grpSp": "group", "cxnSp": "connector", "contentPart": "content"}
 EMPLACEMENTS = ("off", "ext", "chOff", "chExt")
@@ -105,8 +107,26 @@ def shape_record(shape, include_text, normalize_slide_number):
     return record
 
 
+def selected_children(container):
+    """Read the first Choice, or Fallback when absent, without altering cached XML."""
+    for node in container:
+        if node.tag == q(MC, "AlternateContent"):
+            branch = node.find(q(MC, "Choice"))
+            if branch is None:
+                branch = node.find(q(MC, "Fallback"))
+            if branch is not None:
+                yield from selected_children(branch)
+        elif node.find(f".//{q(MC, 'AlternateContent')}") is not None:
+            # Consumers also walk descendants directly, including table cells and runs.
+            selected = copy(node)
+            selected[:] = list(selected_children(node))
+            yield selected
+        else:
+            yield node
+
+
 def shape_records(container, include_text, normalize_slide_number=False):
-    return [record for shape in container
+    return [record for shape in selected_children(container)
             if (record := shape_record(shape, include_text, normalize_slide_number)) is not None]
 
 
@@ -172,15 +192,17 @@ def inventory(deck, include_text=False):
     return report
 
 
-def visible_text_shapes(tree):
-    for shape in tree:
+def visible_text_shapes(tree, *, include_tables=False):
+    for shape in selected_children(tree):
         properties = shape.find(f"./*/{q(P, 'cNvPr')}")
         if properties is not None and properties.get("hidden") in {"1", "true"}:
             continue
         if shape.tag == q(P, "sp"):
             yield shape
+        elif include_tables and shape.tag == q(P, "graphicFrame") and shape.find(f".//{q(A, 'tbl')}") is not None:
+            yield shape
         elif shape.tag == q(P, "grpSp"):
-            yield from visible_text_shapes(shape)
+            yield from visible_text_shapes(shape, include_tables=include_tables)
 
 
 def reading_view(deck):

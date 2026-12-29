@@ -14,6 +14,12 @@ The title names the page topic. The figure shows the sequence, relationship or m
 
 For new work, the talk shows what the predecessor or relevant existing methods already achieved, what changed, and what the evidence supports. Each progress review opens with a slide comparing the last presentation with this one, criterion by criterion. Its two sides show what was actually reported and what the current evidence adds. A talk about a new contribution at a progress meeting uses both comparisons. These defaults work with the deck skill alone. [Project scope and comparisons](plugins/research-progress-deck/skills/research-progress-deck/references/scope-and-comparisons.md)
 
+## Keep the requirements with the talk
+
+Before authoring, the skill creates a separate UTF-8 `TALK.requirements.json` in the project work folder. Each request keeps its ID through revisions. The final review records the slide, exact text and judgment for each active item. For a research plan, trace each assigned task from its meaning and prior studies to a justified method and a concrete output. [Review procedure](plugins/research-progress-deck/skills/research-progress-deck/references/requirements.md) · [Starter document](plugins/research-progress-deck/skills/research-progress-deck/assets/requirements.example.json)
+
+Run `python scripts/validate_deck.py TALK.pptx --requirements TALK.requirements.json` from the skill directory. Add `--previous-requirements OLD.requirements.json` on every revision. For a baseline edit of an undocumented deck only, pass `--first-record` and disclose that no prior record was available. Inspect newly retired IDs and off-slide evidence separately. The command fails on pending checks, missing excerpts, excluded text, a stale PPTX fingerprint or flagged Korean endings. A bare structural check remains available for diagnostics. Inspect the render for readability, bullet hierarchy and scientific meaning.
+
 ## Install and update
 
 ### Codex

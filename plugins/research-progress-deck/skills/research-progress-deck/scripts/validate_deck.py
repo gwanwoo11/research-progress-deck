@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 
 from deck_inventory import inventory_shapes, layout_info
 from deck_package import A, Deck, paragraph_text, q
+from deck_requirements import review
 
 BRACKET = re.compile(r"\[([^\[\]\r\n]+)\]")
 CITATION = re.compile(r"\d+(?:\s*[,–—-]\s*\d+)*")
@@ -176,7 +177,16 @@ def compare_renders(before, after, pairs, prefix):
 
 
 def validate(path, original=None, changed=(), allow_reorder=False, allow_removed=False,
-             strict_assets=False, tokens=(), previews=None, prefix="p"):
+             strict_assets=False, tokens=(), previews=None, prefix="p", *, requirements=None,
+             korean_style=False, previous_requirements=None, first_record=False):
+    if previous_requirements is not None and requirements is None:
+        raise ValueError("--previous-requirements requires --requirements")
+    if first_record and previous_requirements is not None:
+        raise ValueError("--first-record cannot be used with --previous-requirements")
+    if first_record and (original is None or requirements is None):
+        raise ValueError("--first-record requires both --original and --requirements")
+    if original is not None and requirements is not None and previous_requirements is None and not first_record:
+        raise ValueError("revision requires --previous-requirements or --first-record if no prior record exists")
     with Deck(path) as deck:
         problems = package_problems(deck)
         slides = list(deck.slides())
@@ -197,12 +207,20 @@ def validate(path, original=None, changed=(), allow_reorder=False, allow_removed
                 found.update(token for token in tokens if token in text)
             if found:
                 problems.append(f"slide {slide.number}: unresolved template tokens: {', '.join(sorted(found))}")
-        return {"slides": len(slides), "checked_output_slides": sorted(scope), "problems": problems}
+        report = {"slides": len(slides), "checked_output_slides": sorted(scope), "problems": problems}
+        if requirements is not None or korean_style:
+            report.update(review(deck, slides, scope, requirements, korean_style, problems, previous_requirements))
+        return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("deck", type=Path)
+    parser.add_argument("--requirements", type=Path, help="check the final talk against its requirements JSON")
+    parser.add_argument("--previous-requirements", type=Path, help="check prior requirements and their checks")
+    parser.add_argument("--first-record", action="store_true",
+                        help="the original PPTX has no previous requirements record")
+    parser.add_argument("--korean-style", action="store_true", help="flag Korean sentence endings in visible text")
     parser.add_argument("--original", type=Path, help="original PPTX for in-place edits, not a content reference")
     parser.add_argument("--changed", nargs="+", type=int, default=[], help="original slide numbers allowed to change")
     parser.add_argument("--allow-reorder", action="store_true")
@@ -228,7 +246,9 @@ def main():
             tokens.update(template_tokens(template))
         previews = (args.before_previews, args.after_previews) if args.before_previews else None
         report = validate(args.deck, args.original, args.changed, args.allow_reorder, args.allow_removed,
-                          args.strict_assets, tokens, previews, args.prefix)
+                          args.strict_assets, tokens, previews, args.prefix,
+                          requirements=args.requirements, korean_style=args.korean_style,
+                          previous_requirements=args.previous_requirements, first_record=args.first_record)
     except (OSError, ValueError, KeyError, ET.ParseError, BadZipFile) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
