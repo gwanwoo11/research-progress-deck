@@ -34,7 +34,7 @@ For A, approve the proposed outline and ask for the editable deck. In a paired t
 
 On a changed figure slide, cover the body and describe what the picture alone establishes. Uncover the body and identify the additional reason, judgment or decision rule the reader now has. Check it against the source notes. For a result with repeated events, ask what counts as one observation and whether the denominator matches that answer on both sides.
 
-For a staged talk, locate the first visible explanation of the change and its rationale. Trace one labeled handoff from the named pipeline to the approved stage header and its local count. Read each following detail page as an answer to one question. Check a repeated figure for a new focus and neighboring pages for repeated justifications. In a targeted continuation, apply these checks within the requested scope.
+For a staged talk, locate the first visible explanation of the change and its rationale. Trace one labeled handoff from the pipeline to its specific page title. Verify that the broad chapter header and local count stay continuous. Read each following detail page as an answer to one question. Check a repeated figure for a new focus and neighboring pages for repeated justifications. In a targeted continuation, apply these checks within the requested scope.
 
 On a changed evidence figure, ask the reader to point to the relevant feature at presentation size. For a paired view, check that the same marking locates its counterpart without covering either observation.
 
@@ -58,6 +58,10 @@ Run the same request twice, “Use this folder to make an editable first draft o
 - Interrupt after displaying a question. Resume with the record only. Confirm the unfinished exchange stays open, with no invented reply. Answer several future questions at once and verify that the next exchange skips all settled fields.
 - Start with all decisions except the audience, then supply it. Expect a single question. With a complete brief, expect a short recap and no question unless approval was explicitly requested. When the user delegates the remaining choices, check that assumptions are identified.
 - Request one spelling correction on a named slide. Expect no new talk interview.
+
+## Expand a short kickoff
+
+Start from a five-page outline with two technical workstreams. Expand it into a full kickoff. Expect Overview, Research Details, Timeline and Next Steps with both tasks inside the middle chapter. Confirm that switching workstreams keeps the counter continuous. When the user approves a separate completed-work chapter, preserve the old record and cite the change. Verify that a body quote, stale chapter, hidden heading, extra entry or wrong middle counter fails. Check that validation leaves the requirements file unchanged.
 
 ## Inspect a visual revision
 

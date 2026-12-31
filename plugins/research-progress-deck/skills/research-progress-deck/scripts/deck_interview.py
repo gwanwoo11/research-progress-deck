@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -50,6 +51,21 @@ def next_step(brief):
             "fields": [key for group in groups[:count] for key in group]}
 
 
+def record_step(record):
+    """Honor pending outline approvals recorded before the dedicated brief field."""
+    brief = record.get("brief")
+    if isinstance(brief, dict) and "outline_approved" not in brief:
+        for item in record.get("requirements", []):
+            if not isinstance(item, dict) or item.get("status") != "pending":
+                continue
+            request = str(item.get("requirement", ""))
+            if (re.search(r"목차|구성안|대표 슬라이드|outline|sample slide", request, re.I)
+                    and re.search(r"승인\s*후\s*제작|approval before (?:production|drafting)", request, re.I)):
+                brief = dict(brief, outline_approved=False)
+                break
+    return next_step(brief)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("requirements", type=Path)
@@ -58,7 +74,7 @@ def main():
         record = json.loads(args.requirements.read_text(encoding="utf-8-sig"))
         if not isinstance(record, dict):
             raise ValueError("expected a requirements object")
-        step = next_step(record.get("brief"))
+        step = record_step(record)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(step, ensure_ascii=False, indent=2))

@@ -2,6 +2,19 @@
   "korean_style": true,
   "requested_text": [],
   "visual_review": [],
+  "agenda": {
+    "kind": "kickoff",
+    "language": "en",
+    "slide": 2,
+    "shape_ids": [3],
+    "header_id": 201,
+    "limit": 5,
+    "sections": [
+      {"name": "Overview", "first": 3, "last": 4},
+      {"name": "Research Details", "first": 5, "last": 10},
+      {"name": "Timeline and Next Steps", "first": 11, "last": 12}
+    ]
+  },
   "brief": {
     "topic": "",
     "audience": "",
@@ -14,6 +27,14 @@
   },
   "reviewed_sha256": "",
   "requirements": [
+    {
+      "id": "A01",
+      "source": "Kickoff preset",
+      "requirement": "Use broad peer chapters in the agenda and match all chapter headers and counts.",
+      "evidence_type": "agenda",
+      "status": "pending",
+      "review": ""
+    },
     {
       "id": "R01",
       "source": "User, initial request",

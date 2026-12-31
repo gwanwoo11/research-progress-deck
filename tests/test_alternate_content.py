@@ -51,7 +51,7 @@ def wrapped_deck(title="표본을 분류한다 [1]", cell="일치율이 높음",
                 <p:sp><p:txBody><a:p><a:r><a:t>{fallback}</a:t></a:r></a:p></p:txBody></p:sp>
               </mc:Fallback>
             </mc:AlternateContent>""")]
-        return replace_parts({part: ET.tostring(root)})
+        return replace_parts({part: ET.tostring(root)}, hide_agenda=True)
 
 
 class AlternateContentTest(unittest.TestCase):

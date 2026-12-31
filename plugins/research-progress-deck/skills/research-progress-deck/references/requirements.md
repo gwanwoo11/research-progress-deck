@@ -6,6 +6,8 @@ Copy [the starter document](../assets/requirements.example.json). Replace the ex
 
 Capture purpose, audience, scope, exclusions, order, agenda limits, evidence standards, terminology, style and delivery constraints as applicable. For research plans include the speaker's responsibilities and one trace per assigned component from definition and source study to method choice, procedure and expected output. Include an explicit review of Korean noun phrases and bullet hierarchy for Korean talks.
 
+Use [the chapter record](agenda.md) for the contents and running headers. Keep one active `evidence_type: "agenda"` item for chapter count, grouping, agreed names and order. Record a requested outline approval as a separate `off_slide` process check. Always separate the audience's understanding from the wording and hierarchy tests. For each independently reviewed condition, record the specific observation that supports it. Never assign verified status in a loop, pick a paragraph by position as evidence, or truncate the list when appending an item. Keep validation read-only with respect to the record. Match the report's SHA-256 to the exact file being delivered.
+
 On correction, keep unrelated requirements active. Append a new ID for a change. Mark a replaced entry `retired` only after recording the user's actual instruction in `change_source` and a meaningful explanation of the withdrawal or replacement ID in `review`. Check each newly retired ID against that instruction. Preserve exclusions, Korean checks and parent-child obligations. Preserve the old ID and wording. Set affected entries back to `pending` and clear `reviewed_sha256`. Reuse unaffected checks. Do not seek approval solely to maintain this file.
 
 ## Interview record
@@ -26,7 +28,7 @@ For new talks, broad updates and rebuilds, maintain the top-level `brief` from t
 
 The command exits with 0 for ready, 2 for an open decision and 1 for invalid input. Without Python, apply the same steps directly and report the unrun check. The final deck validator rejects open briefs and dropped prior briefs. Legacy records without a brief still support validation.
 
-For example, the first entry in the starter document could become the following after inspecting the slides.
+For example, R01 in the starter document could become the following after inspecting the slides.
 
 ~~~json
 {
@@ -35,10 +37,10 @@ For example, the first entry in the starter document could become the following 
   "requirement": "Explain the assigned task before introducing prior studies.",
   "status": "verified",
   "evidence": [
-    {"slide": 2, "quote": "Specimen identification"},
-    {"slide": 4, "quote": "Previous barcode trials"}
+    {"slide": 3, "quote": "Specimen identification"},
+    {"slide": 6, "quote": "Previous barcode trials"}
   ],
-  "review": "Slide 2 assigns the team the initial ID check. Slide 4 compares studies of that same step."
+  "review": "Slide 3 assigns the team the initial ID check. Slide 6 compares studies of that same step."
 }
 ~~~
 

@@ -58,12 +58,12 @@ Supply a shape selector by ID, unique name, or placeholder, for example `{"place
 
 ## Section progress in an edit plan
 
-An optional `sections` list updates existing section headers **after** slide insertion, deletion and reordering. Use the final physical slide numbers and the header selector from the layout inventory. Put the exact displayed agenda heading in `name`, including the approved subsection number and stage name when present. Use nonoverlapping ranges for the displayed headings so each stage starts at 1. Keep the parent on the agenda or in a separate breadcrumb. A plan may contain only sections to restamp a finished deck. This example starts after a cover and agenda.
+Use the [recorded chapters](agenda.md) to derive the editor's `sections` list after insertion, deletion and reordering. Prefix each name with its one-based chapter number and a period. Copy the first and last physical slide numbers and select the header slot from the layout inventory. Keep a single continuous counter per chapter. This two-range excerpt starts after a cover and agenda.
 
 ~~~json
 {"sections": [
-  {"name": "Introduction", "first": 3, "last": 5, "header": {"placeholder": {"idx": 13}}, "counter_pt": 14},
-  {"name": "Background", "first": 6, "last": 7, "header": {"placeholder": {"idx": 13}}, "counter_pt": 14}
+  {"name": "1. Overview", "first": 3, "last": 5, "header": {"placeholder": {"idx": 13}}, "counter_pt": 14},
+  {"name": "2. Research Details", "first": 6, "last": 7, "header": {"placeholder": {"idx": 13}}, "counter_pt": 14}
 ]}
 ~~~
 

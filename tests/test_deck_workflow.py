@@ -20,9 +20,15 @@ from validate_deck import template_tokens, validate
 TEMPLATE = ROOT / "assets" / "progress_review_blank.pptx"
 
 
-def replace_parts(parts):
+def replace_parts(parts, *, hide_agenda=False):
     target = io.BytesIO()
     with ZipFile(TEMPLATE) as original, ZipFile(target, "w") as output:
+        if hide_agenda:
+            # Isolate non-agenda checks from the sample's unrelated outline.
+            agenda = "ppt/slides/slide2.xml"
+            root = ET.fromstring(original.read(agenda))
+            root.set("show", "0")
+            parts = {**parts, agenda: ET.tostring(root)}
         for part in original.namelist():
             output.writestr(part, parts.get(part, original.read(part)))
     target.seek(0)

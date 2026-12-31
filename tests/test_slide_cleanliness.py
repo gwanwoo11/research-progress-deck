@@ -10,7 +10,7 @@ from deck_package import A, Deck, P, q
 from validate_deck import validate
 
 
-def extra_box(text, *, y=6100000, run="", body="", fill="", group=False):
+def extra_box(text, *, y=6100000, run="", body="", fill="", group=False, hide_agenda=False):
     with Deck(TEMPLATE) as deck:
         slide = list(deck.slides())[2]
         root = deck.xml(slide.part)
@@ -28,7 +28,7 @@ def extra_box(text, *, y=6100000, run="", body="", fill="", group=False):
         if group:
             tree = ET.SubElement(tree, q(P, "grpSp"))
         tree.append(box)
-        return replace_parts({slide.part: ET.tostring(root)})
+        return replace_parts({slide.part: ET.tostring(root)}, hide_agenda=hide_agenda)
 
 
 class CleanSlideTest(unittest.TestCase):
@@ -80,7 +80,7 @@ class CleanSlideTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "talk.json"
             for size, shape, expected in [(1600, "901", None), (1600, "900", "recap"), (500, "901", "tiny")]:
-                deck = extra_box(text, run=f'sz="{size}"')
+                deck = extra_box(text, run=f'sz="{size}"', hide_agenda=True)
                 path.write_text(json.dumps(dict(korean_style=True, requirements=[item],
                                     reviewed_sha256=hashlib.sha256(deck.getvalue()).hexdigest(),
                                     requested_text=[dict(approval, shape_id=shape)])), encoding="utf8")

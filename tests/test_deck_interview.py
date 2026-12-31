@@ -34,6 +34,18 @@ class InterviewTest(unittest.TestCase):
         self.reply(["focus", "scope"], focus="ID errors", scope="Only one batch", story="Trace an ID")
         self.reply(["evidence"], evidence="First entry versus register")
 
+    def test_an_explicit_preproduction_approval_survives_an_older_brief(self):
+        from deck_interview import record_step
+        item = dict(requirement="목차 및 대표 슬라이드 승인 후 제작", status="pending")
+        record = dict(brief=dict(DECISIONS), requirements=[item])
+        self.assertEqual(record_step(record)["fields"], ["outline_approved"])
+        self.assertNotIn("outline_approved", record["brief"])
+        record["brief"]["outline_approved"] = True
+        self.assertEqual(record_step(record)["action"], "ready")
+        del record["brief"]["outline_approved"]
+        item["status"] = "retired"
+        self.assertEqual(record_step(record)["action"], "ready")
+
     def test_three_adaptive_rounds_and_no_repeat_after_resume(self):
         self.answer_core_questions()
         self.assertEqual(next_step(self.brief), dict(action="ready", answered_rounds=3))

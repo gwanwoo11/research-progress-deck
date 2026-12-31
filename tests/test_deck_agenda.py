@@ -25,7 +25,7 @@ class AgendaTest(unittest.TestCase):
                          review="The three chapters group both technical tracks under research details.")
         self.record = dict(korean_style=False, requirements=[self.item], agenda=self.agenda)
 
-    def build(self, edits=None, hidden=()):
+    def build(self, edits=None, hidden=(), extra=None, offscreen=None):
         edits = edits or {}
         parts = {}
         with Deck(TEMPLATE) as deck:
@@ -39,6 +39,10 @@ class AgendaTest(unittest.TestCase):
                     shape = ET.SubElement(tree, q(P, "sp"))
                     props = ET.SubElement(shape, q(P, "nvSpPr"))
                     ET.SubElement(props, q(P, "cNvPr"), id=str(sid), name="Label")
+                    if sid == offscreen:
+                        transform = ET.SubElement(ET.SubElement(shape, q(P, "spPr")), q(A, "xfrm"))
+                        ET.SubElement(transform, q(A, "off"), x="50000000", y="0")
+                        ET.SubElement(transform, q(A, "ext"), cx="10", cy="10")
                     body = ET.SubElement(shape, q(P, "txBody"))
                     for text in lines:
                         p = ET.SubElement(body, q(A, "p"))
@@ -46,6 +50,8 @@ class AgendaTest(unittest.TestCase):
                 if s.number == 2:
                     frame(2, ["목차"])
                     frame(50, edits.get(2, [f"{i}.   {n}" for i, n in enumerate(self.names, 1)]))
+                    if extra:
+                        frame(53, [extra])
                 else:
                     for i, section in enumerate(self.sections, 1):
                         a, b = section["first"], section["last"]
@@ -115,4 +121,47 @@ class AgendaTest(unittest.TestCase):
         self.agenda["header_id"] = 52
         self.assertIn("slide 3", str(self.check()["problems"]))
         self.record["agenda"] = ["개요 3", "연구 내용 7 (제안)"]
+        self.assertIn("agenda", str(self.check()["problems"]))
+
+    def test_unrelated_duplicate_and_english_agenda_requirement(self):
+        self.build()
+        extra = dict(self.item, id="B", evidence_type="slide", requirement="목차는 2개 항목으로 제한",
+                     evidence=[dict(slide=5, quote="Project-specific")])
+        self.record["requirements"].append(extra)
+        self.assertIn("B: agenda", str(self.check()["problems"]))
+        self.record.pop("agenda")
+        self.record["requirements"] = [extra]
+        extra["requirement"] = "Keep the agenda to three chapters"
+        self.assertIn("agenda", str(self.check()["problems"]))
+
+    def test_visible_agenda_with_no_declared_checks(self):
+        self.build({2: self.names})
+        self.record.pop("agenda")
+        self.item.update(evidence_type="slide", requirement="Explain the topic",
+                         evidence=[dict(slide=5, quote="Project-specific")])
+        self.assertIn("agenda", str(self.check()["problems"]))
+
+    def test_unlisted_label_and_off_canvas_frames(self):
+        self.build({2: self.names}, extra="Appendix")
+        self.assertIn("slide 2", str(self.check()["problems"]))
+        for sid in (50, 51):
+            self.build(offscreen=sid)
+            self.assertIn("canvas", str(self.check()["problems"]))
+
+    def test_change_needs_fresh_reason_and_malformed_ranges_are_rejected(self):
+        self.build()
+        self.agenda["change_source"] = "The last review asked for five chapters at most."
+        self.check()
+        prior = self.path.with_name("prior.json")
+        prior.write_bytes(self.path.read_bytes())
+        self.agenda["limit"] = 4
+        self.assertIn("change_source", str(self.check(previous_requirements=prior)["problems"]))
+        self.agenda["sections"] = None
+        self.assertIn("agenda", str(self.check(previous_requirements=prior)["problems"]))
+
+    def test_legacy_quotes_must_be_from_actual_agenda(self):
+        self.build()
+        self.item["evidence"] = [dict(slide=2, quote="1. 개요")]
+        self.assertEqual(self.check()["problems"], [])
+        self.item["evidence"] = [dict(slide=5, quote="Project-specific")]
         self.assertIn("agenda", str(self.check()["problems"]))

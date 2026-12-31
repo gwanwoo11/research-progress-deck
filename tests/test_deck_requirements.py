@@ -32,7 +32,7 @@ class ReviewTest(unittest.TestCase):
             next(hidden.iter(q(A, "t"))).text = "숨긴 근거가 있다."
             note = deck.xml(slide.notes)
             next(note.iter(q(A, "t"))).text = "노트에만 있다."
-            self.deck = replace_parts({slide.part: ET.tostring(root), slide.notes: ET.tostring(note)})
+            self.deck = replace_parts({slide.part: ET.tostring(root), slide.notes: ET.tostring(note)}, hide_agenda=True)
         self.item = dict(id="R01", source="user", requirement="Compare examples",
                          review="The table quotes the source sentence.", status="verified",
                          evidence=[dict(slide=7, quote="표본을 분류한다.")])
@@ -113,7 +113,7 @@ class ReviewTest(unittest.TestCase):
                 ET.SubElement(ET.SubElement(p, q(A, "r")), q(A, "t")).text = text
             for level in ("1", "0"):
                 style.set("lvl", level)
-                self.deck = replace_parts({slide.part: ET.tostring(root)})
+                self.deck = replace_parts({slide.part: ET.tostring(root)}, hide_agenda=True)
                 self.data["reviewed_sha256"] = hashlib.sha256(self.deck.getvalue()).hexdigest()
                 problems = self.check()["problems"]
                 if level == "1":
@@ -202,7 +202,7 @@ class ReviewTest(unittest.TestCase):
                 p = ET.SubElement(body, q(A, "p"))
                 ET.SubElement(p, q(A, "pPr"), lvl=str(level))
                 ET.SubElement(ET.SubElement(p, q(A, "r")), q(A, "t")).text = text
-            self.deck = replace_parts({slide.part: ET.tostring(root)})
+            self.deck = replace_parts({slide.part: ET.tostring(root)}, hide_agenda=True)
         self.data["reviewed_sha256"] = hashlib.sha256(self.deck.getvalue()).hexdigest()
         self.assertEqual(self.check(previous_requirements=previous)["problems"], [])
         self.item["exclude"].append("원본\u00a0 대조")

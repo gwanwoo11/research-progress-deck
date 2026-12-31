@@ -6,7 +6,8 @@ import unicodedata
 from collections import Counter
 from typing import NamedTuple
 
-from deck_interview import next_step
+from deck_agenda import AGENDA_TITLES, validate_agenda
+from deck_interview import record_step
 from deck_inventory import visible_text_shapes
 from deck_package import A, P, paragraph_text, q
 from korean_style import issues
@@ -83,8 +84,8 @@ def index_items(record, label):
         indexed[key] = item
         if item.get("status") == "retired":
             continue
-        if item.get("evidence_type", "slide") not in ("slide", "off_slide"):
-            raise ValueError(f"{key}: evidence_type must be slide or off_slide")
+        if item.get("evidence_type", "slide") not in ("slide", "off_slide", "agenda"):
+            raise ValueError(f"{key}: evidence_type must be slide, off_slide or agenda")
         evidence = item.get("evidence", [])
         excluded = item.get("exclude", [])
         if not isinstance(evidence, list) or not isinstance(excluded, list) or not all(map(nonempty, excluded)):
@@ -114,6 +115,8 @@ def check_preserved(key, old, item, problems):
         problems.append(f"{key}: previous slide evidence removed")
     if old.get("evidence_type") == "off_slide" and item.get("evidence_type") != "off_slide":
         problems.append(f"{key}: previous off_slide check removed")
+    if old.get("evidence_type") == "agenda" and item.get("evidence_type") != "agenda":
+        problems.append(f"{key}: previous agenda check removed")
 
 
 def check_slides(key, evidence, excluded, pages, problems):
@@ -134,21 +137,59 @@ def check_slides(key, evidence, excluded, pages, problems):
                 problems.append(f"{key}: slide {number} contains excluded text {phrase!r}")
 
 
-def check_record(record, pages, fingerprint, problems, previous):
+def agenda_decisions(plan):
+    sections = plan.get("sections")
+    names = [s.get("name") for s in sections if isinstance(s, dict)] if isinstance(sections, list) else []
+    return names, plan.get("limit", 5), plan.get("outside", [])
+
+
+def review_agenda(deck, record, earlier, active, pages, problems):
+    agenda_ids = [key for key, item in active.items() if item.get("evidence_type") == "agenda"]
+    misplaced = [key for key, item in active.items() if item.get("evidence_type", "slide") == "slide"
+                 and re.search(r"목차|\b(?:table of contents|agenda)\b",
+                               re.sub(r"negotiation agenda", "", item["requirement"], flags=re.I), re.I)]
+    contents = [number for number, lines in pages.items()
+                if lines and lines[0].text.casefold() in AGENDA_TITLES]
+    if "agenda" not in record and not (misplaced or agenda_ids or contents):
+        return {}, misplaced
+    start = len(problems)
+    for key in misplaced:
+        problems.append(f"{key}: agenda constraints belong to the dedicated agenda check")
+    if len(agenda_ids) != 1:
+        problems.append("requirements: give the agenda its own single evidence_type=agenda requirement")
+    agenda = record.get("agenda")
+    approved = isinstance(agenda, dict) and substantive(agenda.get("source"))
+    prior = earlier.get("agenda")
+    if isinstance(agenda, dict):
+        if contents and agenda.get("slide") != contents[0]:
+            problems.append(f"agenda: check the visible contents on slide {contents[0]}")
+        if isinstance(prior, dict) and agenda_decisions(agenda) != agenda_decisions(prior):
+            reason = agenda.get("change_source")
+            if not substantive(reason) or normalized(reason) == normalized(str(prior.get("change_source", ""))):
+                problems.append("agenda: changed headings, limit or exclusions need a fresh change_source")
+    report = validate_agenda(deck, agenda, problems, approved)
+    report["structure_matches"] = len(problems) == start
+    return report, misplaced
+
+
+def check_record(deck, record, pages, fingerprint, problems, previous):
     items = index_items(record, "requirements")
     if "brief" in record:
-        step = next_step(record["brief"])
+        step = record_step(record)
         if step["action"] != "ready":
             missing = ", ".join(step["fields"]) if "fields" in step else f"round {step['round']} pending"
             problems.append(f"brief: {step['action']} before delivery ({missing})")
     if record.get("reviewed_sha256") != fingerprint:
         problems.append("requirements: final review missing or for a different PPTX")
     prior = {}
+    earlier = {}
     if previous is not None:
         earlier = json.loads(previous.read_text(encoding="utf-8-sig"))
         prior = index_items(earlier, "previous requirements")
         if "brief" in earlier and "brief" not in record:
             problems.append("requirements: previous brief removed")
+        if "agenda" in earlier and "agenda" not in record:
+            problems.append("requirements: previous agenda removed")
         if earlier["korean_style"] and not record["korean_style"]:
             problems.append("requirements: previous korean_style check disabled")
         for key in sorted(prior.keys() - items.keys()):
@@ -158,6 +199,9 @@ def check_record(record, pages, fingerprint, problems, previous):
                  for line in rows]
         for number, rows in pages.items()
     }
+    active = {key: item for key, item in items.items() if item.get("status") != "retired"}
+    agenda = record.get("agenda")
+    agenda_report, misplaced = review_agenda(deck, record, earlier, active, pages, problems)
     checked = []
     off_slide = []
     retired = []
@@ -180,18 +224,26 @@ def check_record(record, pages, fingerprint, problems, previous):
             check_preserved(key, old, item, problems)
         evidence = item.get("evidence", [])
         excluded = item.get("exclude", [])
-        if item.get("evidence_type") == "off_slide":
+        if item.get("evidence_type") == "agenda":
+            if excluded or any(not isinstance(agenda, dict) or e["slide"] != agenda.get("slide")
+                               or normalized(e["quote"]) not in agenda_report.get("entries", [])
+                               or "parent" in e for e in evidence):
+                problems.append(f"{key}: agenda quotes must be actual visible entries on the agenda slide")
+            if len(problems) == before and agenda_report.get("structure_matches"):
+                checked.append(key)
+        elif item.get("evidence_type") == "off_slide":
             if evidence or excluded:
                 problems.append(f"{key}: off_slide review cannot include slide evidence or exclusions")
             if len(problems) == before:
                 off_slide.append(key)
         else:
             check_slides(key, evidence, excluded, pages, problems)
-            if len(problems) == before:
+            if len(problems) == before and key not in misplaced:
                 checked.append(key)
     if all(item.get("status") == "retired" for item in items.values()):
         problems.append("requirements: no active requirements")
     return {
+        "agenda": agenda_report,
         "matched_requirements": checked,
         "off_slide_requirements": off_slide,
         "newly_retired_requirements": retired,
@@ -210,7 +262,7 @@ def review(deck, slides, scope, record, korean_style, problems, previous):
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
         report["pptx_sha256"] = digest.hexdigest()
-        report.update(check_record(record, pages, digest.hexdigest(), problems, previous))
+        report.update(check_record(deck, record, pages, digest.hexdigest(), problems, previous))
         korean_style = korean_style or record["korean_style"]
         if not isinstance(record.get("verbatim", []), list):
             raise ValueError("verbatim: expected a list")
